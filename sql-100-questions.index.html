@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 SQL Questions for Beginners</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #00d9a3;
+    --accent2: #f78166;
+    --accent3: #79c0ff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+    --number: #f2cc60;
+    --mistake-bg: #2d1515;
+    --mistake-border: #f78166;
+    --answer-bg: #0d2012;
+    --answer-border: #00d9a3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,217,163,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .section-count {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .q-card:hover { border-color: #484f58; }
+  .q-card.open { border-color: var(--accent); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,217,163,0.08);
+    border: 1px solid rgba(0,217,163,0.2);
+    border-radius: 5px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-weight: 500;
+    flex: 1;
+    color: var(--text);
+    font-size: 14.5px;
+  }
+  .q-toggle {
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    margin-top: 1px;
+  }
+  .q-card.open .q-toggle { transform: rotate(45deg); color: var(--accent); }
+
+  .q-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-body { display: block; }
+
+  /* ANSWER */
+  .answer-block {
+    background: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .answer-block .block-label { color: var(--accent); }
+
+  /* MISTAKE */
+  .mistake-block {
+    background: var(--mistake-bg);
+    border: 1px solid var(--mistake-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+  .mistake-block .block-label { color: var(--accent2); }
+  .mistake-block p { color: #f0a09a; font-size: 13.5px; }
+
+  /* CODE */
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 10px 0;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: rgba(255,255,255,0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .kw { color: var(--keyword); font-weight: 600; }
+  .fn { color: #d2a8ff; }
+  .str { color: var(--string); }
+  .cm { color: var(--comment); font-style: italic; }
+  .num { color: var(--number); }
+  .tbl { color: #ffa657; }
+
+  .explain {
+    font-size: 13.5px;
+    color: #adbac7;
+    line-height: 1.65;
+    margin-top: 8px;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    margin-bottom: 24px;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px 12px 44px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 40px 16px 32px; }
+    main { padding: 24px 16px 60px; }
+    .stats-row { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">// Beginner's Reference</div>
+  <h1>100 <span>SQL</span> Questions</h1>
+  <p>Practical questions, clear answers, and the mistakes beginners make most — all in one place.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">100</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Topics</div></div>
+    <div class="stat"><div class="stat-num">100</div><div class="stat-label">Common Mistakes</div></div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showSection('basics')">Basics</button>
+    <button class="nav-tab" onclick="showSection('select')">SELECT</button>
+    <button class="nav-tab" onclick="showSection('filter')">Filtering</button>
+    <button class="nav-tab" onclick="showSection('joins')">JOINs</button>
+    <button class="nav-tab" onclick="showSection('aggregate')">Aggregates</button>
+    <button class="nav-tab" onclick="showSection('dml')">DML</button>
+    <button class="nav-tab" onclick="showSection('ddl')">DDL</button>
+    <button class="nav-tab" onclick="showSection('subquery')">Subqueries</button>
+    <button class="nav-tab" onclick="showSection('advanced')">Advanced</button>
+    <button class="nav-tab" onclick="showSection('tips')">Tips &amp; Traps</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Questions opened</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span class="progress-pct" id="progressPct">0 / 100</span>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input type="text" class="search-input" placeholder="Search questions…" oninput="searchQuestions(this.value)" />
+</div>
+
+<!-- ======================== SECTION: BASICS ======================== -->
+<div class="section active" id="sec-basics">
+  <div class="section-header">
+    <div class="section-icon">🏗️</div>
+    <div class="section-title">SQL Basics</div>
+    <div class="section-count">Q1–Q10</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-q="1">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q01</span>
+      <span class="q-text">What is SQL and what is it used for?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">SQL (Structured Query Language) is a standard language for managing and manipulating relational databases. It is used to query data, insert/update/delete records, create tables, and control access permissions.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Beginners often confuse SQL with a database engine. SQL is just the <em>language</em>; MySQL, PostgreSQL, SQLite, and SQL Server are the actual database systems that use it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-q="2">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q02</span>
+      <span class="q-text">What is the difference between a database and a table?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A <strong>database</strong> is a container that holds multiple tables (and other objects). A <strong>table</strong> is a structured grid of rows and columns that stores related data — similar to a spreadsheet tab inside a workbook.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Saying "my database has 50,000 records" when they mean a specific table. Databases can contain many tables, each with their own rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-q="3">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q03</span>
+      <span class="q-text">What are the main SQL command categories?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><strong>DDL</strong> (Data Definition Language) — CREATE, ALTER, DROP<br>
+        <strong>DML</strong> (Data Manipulation Language) — SELECT, INSERT, UPDATE, DELETE<br>
+        <strong>DCL</strong> (Data Control Language) — GRANT, REVOKE<br>
+        <strong>TCL</strong> (Transaction Control Language) — COMMIT, ROLLBACK, SAVEPOINT</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Treating SELECT as DDL. SELECT is DML — it retrieves data but doesn't define structure.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-q="4">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q04</span>
+      <span class="q-text">What is a primary key?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A primary key is a column (or set of columns) that uniquely identifies each row in a table. It must be unique and cannot be NULL. Every table should have one.</p>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">users</span> (
+  <span class="tbl">id</span>    <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span>,
+  <span class="tbl">email</span> <span class="kw">VARCHAR</span>(<span class="num">255</span>)
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using a non-unique column (like <code>first_name</code>) as a primary key, causing duplicate key errors when two people share the same name.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-q="5">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q05</span>
+      <span class="q-text">What is a foreign key?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A foreign key is a column that references the primary key of another table, creating a link between the two tables and enforcing referential integrity.</p>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">orders</span> (
+  <span class="tbl">id</span>      <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span>,
+  <span class="tbl">user_id</span> <span class="kw">INT</span> <span class="kw">REFERENCES</span> <span class="tbl">users</span>(<span class="tbl">id</span>)
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Inserting a foreign key value that doesn't exist in the parent table, causing a referential integrity constraint violation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-q="6">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q06</span>
+      <span class="q-text">What is NULL in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">NULL represents the absence of a value — it is not zero, not an empty string, not false. Any arithmetic or comparison involving NULL returns NULL.</p>
+        <pre><span class="kw">SELECT</span> <span class="num">5</span> + <span class="kw">NULL</span>;  <span class="cm">-- Result: NULL</span>
+<span class="kw">SELECT</span> <span class="kw">NULL</span> = <span class="kw">NULL</span>; <span class="cm">-- Result: NULL (not TRUE!)</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Writing <code>WHERE column = NULL</code> instead of <code>WHERE column IS NULL</code>. The <code>=</code> operator always returns NULL when comparing with NULL.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-q="7">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q07</span>
+      <span class="q-text">What is a schema?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A schema is a logical namespace within a database that groups tables, views, procedures, and other objects. It also refers broadly to the structure/design of a database — the blueprint of its tables and relationships.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Confusing "schema" with "database." In PostgreSQL they are different; in MySQL, "schema" and "database" are synonyms — this trips up people switching between systems.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-q="8">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q08</span>
+      <span class="q-text">Is SQL case-sensitive?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">SQL <em>keywords</em> are case-insensitive (<code>select</code> = <code>SELECT</code>). String comparisons depend on the database and collation setting. Table/column names may be case-sensitive depending on the OS and configuration.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Assuming string comparisons are always case-insensitive. On MySQL with a <code>_ci</code> collation, <code>'Apple' = 'apple'</code> is true. On PostgreSQL, it is false by default.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-q="9">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q09</span>
+      <span class="q-text">What is a constraint in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Constraints enforce rules on data in a table. Common constraints: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>CHECK</code>, <code>DEFAULT</code>.</p>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">products</span> (
+  <span class="tbl">id</span>    <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span>,
+  <span class="tbl">price</span> <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) <span class="kw">CHECK</span> (<span class="tbl">price</span> &gt; <span class="num">0</span>),
+  <span class="tbl">stock</span> <span class="kw">INT</span> <span class="kw">DEFAULT</span> <span class="num">0</span>
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Not adding <code>NOT NULL</code> to columns that should always have a value, leading to unexpected NULLs that break calculations later.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-q="10">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q10</span>
+      <span class="q-text">What is the difference between CHAR and VARCHAR?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><code>CHAR(n)</code> stores a fixed-length string — always padded with spaces to length n. <code>VARCHAR(n)</code> stores a variable-length string up to n characters, using only what's needed. Use CHAR for truly fixed-length data (like country codes), VARCHAR for everything else.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>CHAR(255)</code> for everything — wastes storage. Using <code>VARCHAR</code> with no length at all on systems that require one.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: SELECT ======================== -->
+<div class="section" id="sec-select">
+  <div class="section-header">
+    <div class="section-icon">🔍</div>
+    <div class="section-title">SELECT Queries</div>
+    <div class="section-count">Q11–Q20</div>
+  </div>
+
+  <div class="q-card" data-q="11">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q11</span>
+      <span class="q-text">How do you select all columns from a table?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+        <p class="explain">The asterisk (<code>*</code>) is a wildcard that selects every column.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>SELECT *</code> in production code. It retrieves unnecessary columns, breaks if columns are reordered, and harms query performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="12">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q12</span>
+      <span class="q-text">How do you select specific columns?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>, <span class="tbl">last_name</span>, <span class="tbl">salary</span>
+<span class="kw">FROM</span>   <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting commas between column names: <code>SELECT first_name last_name</code> — SQL interprets <code>last_name</code> as an alias for <code>first_name</code>, not a second column.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="13">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q13</span>
+      <span class="q-text">How do you use column aliases?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">first_name</span> <span class="kw">AS</span> <span class="str">"First Name"</span>,
+       <span class="tbl">salary</span> * <span class="num">12</span> <span class="kw">AS</span> annual_salary
+<span class="kw">FROM</span>   <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Trying to use a column alias in the same query's WHERE clause — aliases aren't available until after SELECT is processed. Use the original expression or a subquery instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="14">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q14</span>
+      <span class="q-text">How do you remove duplicate rows from results?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT DISTINCT</span> <span class="tbl">department</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p><code>DISTINCT</code> applies to the <em>entire</em> row, not just one column. <code>SELECT DISTINCT first_name, department</code> gives distinct <em>combinations</em>, not distinct first names.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="15">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q15</span>
+      <span class="q-text">How do you sort query results?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">name</span>, <span class="tbl">salary</span>
+<span class="kw">FROM</span>   <span class="tbl">employees</span>
+<span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>;  <span class="cm">-- ASC is default</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Assuming rows are returned in insertion order without ORDER BY. SQL tables have no guaranteed order — always use ORDER BY when order matters.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="16">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q16</span>
+      <span class="q-text">How do you limit the number of rows returned?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- MySQL / PostgreSQL / SQLite</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">products</span> <span class="kw">LIMIT</span> <span class="num">10</span>;
+
+<span class="cm">-- SQL Server</span>
+<span class="kw">SELECT TOP</span> <span class="num">10</span> * <span class="kw">FROM</span> <span class="tbl">products</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using LIMIT without ORDER BY and expecting consistent results. Without ORDER BY, the database can return any 10 rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="17">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q17</span>
+      <span class="q-text">How do you concatenate strings in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Standard SQL / PostgreSQL</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span> || <span class="str">' '</span> || <span class="tbl">last_name</span> <span class="kw">AS</span> full_name
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cm">-- MySQL</span>
+<span class="kw">SELECT</span> <span class="fn">CONCAT</span>(<span class="tbl">first_name</span>, <span class="str">' '</span>, <span class="tbl">last_name</span>) <span class="kw">AS</span> full_name
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Concatenating a NULL value. Any string concatenated with NULL becomes NULL. Use <code>COALESCE(column, '')</code> to handle NULLs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="18">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q18</span>
+      <span class="q-text">How do you perform arithmetic in a SELECT?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">name</span>,
+       <span class="tbl">price</span>,
+       <span class="tbl">price</span> * <span class="num">1.1</span>  <span class="kw">AS</span> price_with_tax,
+       <span class="tbl">price</span> * <span class="tbl">quantity</span> <span class="kw">AS</span> total
+<span class="kw">FROM</span> <span class="tbl">order_items</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Integer division: <code>5 / 2</code> returns <code>2</code> in many databases, not <code>2.5</code>. Cast to a float: <code>5.0 / 2</code> or <code>CAST(5 AS FLOAT) / 2</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="19">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q19</span>
+      <span class="q-text">What does SELECT 1 FROM table do?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">It returns the constant value <code>1</code> for each row in the table. Often used in <code>EXISTS</code> subqueries for performance — the database only needs to confirm a row exists, not retrieve actual data.</p>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">customers</span>
+<span class="kw">WHERE EXISTS</span> (
+  <span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tbl">orders</span>
+  <span class="kw">WHERE</span> <span class="tbl">orders</span>.<span class="tbl">customer_id</span> = <span class="tbl">customers</span>.<span class="tbl">id</span>
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>SELECT *</code> inside an EXISTS subquery — wasteful since none of the column data is used.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="20">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q20</span>
+      <span class="q-text">How do you write comments in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- This is a single-line comment</span>
+
+<span class="cm">/* This is a
+   multi-line comment */</span>
+
+<span class="kw">SELECT</span> <span class="tbl">name</span> <span class="cm">-- inline comment</span>
+<span class="kw">FROM</span> <span class="tbl">users</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>#</code> for comments — this only works in MySQL, not in standard SQL or PostgreSQL.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: FILTERING ======================== -->
+<div class="section" id="sec-filter">
+  <div class="section-header">
+    <div class="section-icon">⚗️</div>
+    <div class="section-title">Filtering Data</div>
+    <div class="section-count">Q21–Q30</div>
+  </div>
+
+  <div class="q-card" data-q="21">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q21</span>
+      <span class="q-text">How do you filter rows with WHERE?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">department</span> = <span class="str">'Engineering'</span>
+  <span class="kw">AND</span> <span class="tbl">salary</span> &gt; <span class="num">60000</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using single quotes for column names (should use backticks or double-quotes) and double quotes for string values. String literals need single quotes in standard SQL.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="22">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q22</span>
+      <span class="q-text">How do you use BETWEEN for range filtering?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">products</span>
+<span class="kw">WHERE</span> <span class="tbl">price</span> <span class="kw">BETWEEN</span> <span class="num">10</span> <span class="kw">AND</span> <span class="num">50</span>;
+<span class="cm">-- Equivalent to: price >= 10 AND price <= 50</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting that BETWEEN is <em>inclusive</em> on both ends. If you want to exclude the boundaries, use <code>&gt;</code> and <code>&lt;</code> instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="23">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q23</span>
+      <span class="q-text">How do you filter using a list of values?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">department</span> <span class="kw">IN</span> (<span class="str">'Sales'</span>, <span class="str">'Marketing'</span>, <span class="str">'HR'</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Writing <code>WHERE department = 'Sales' OR department = 'Marketing' OR …</code> when IN is available — verbose and error-prone. Also, <code>IN (NULL)</code> never matches; use <code>IS NULL</code> separately.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="24">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q24</span>
+      <span class="q-text">How do you use LIKE for pattern matching?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">customers</span>
+<span class="kw">WHERE</span> <span class="tbl">email</span> <span class="kw">LIKE</span> <span class="str">'%@gmail.com'</span>;
+
+<span class="cm">-- % matches any sequence of chars</span>
+<span class="cm">-- _ matches exactly one char</span>
+<span class="kw">WHERE</span> <span class="tbl">phone</span> <span class="kw">LIKE</span> <span class="str">'07_________'</span>; <span class="cm">-- UK mobile</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Leading wildcard <code>LIKE '%term'</code> forces a full table scan and cannot use an index. For large tables, this is very slow.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="25">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q25</span>
+      <span class="q-text">How do you check for NULL values?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">manager_id</span> <span class="kw">IS NULL</span>;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">manager_id</span> <span class="kw">IS NOT NULL</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p><code>WHERE manager_id = NULL</code> always returns 0 rows. NULL is not equal to anything — not even itself. Always use <code>IS NULL</code> / <code>IS NOT NULL</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="26">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q26</span>
+      <span class="q-text">How does the AND / OR operator precedence work?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">AND has higher precedence than OR. <code>A OR B AND C</code> is evaluated as <code>A OR (B AND C)</code>. Always use parentheses to make logic explicit.</p>
+        <pre><span class="cm">-- Possibly wrong (AND binds first):</span>
+<span class="kw">WHERE</span> dept = <span class="str">'HR'</span> <span class="kw">OR</span> dept = <span class="str">'Sales'</span> <span class="kw">AND</span> salary &gt; <span class="num">50000</span>
+
+<span class="cm">-- Clear and correct:</span>
+<span class="kw">WHERE</span> (dept = <span class="str">'HR'</span> <span class="kw">OR</span> dept = <span class="str">'Sales'</span>) <span class="kw">AND</span> salary &gt; <span class="num">50000</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Writing complex WHERE clauses without parentheses and getting unexpected results due to AND/OR precedence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="27">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q27</span>
+      <span class="q-text">How do you negate a condition with NOT?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">products</span>
+<span class="kw">WHERE NOT</span> <span class="tbl">category</span> = <span class="str">'Electronics'</span>;
+
+<span class="cm">-- Also: NOT IN, NOT LIKE, NOT BETWEEN, NOT EXISTS</span>
+<span class="kw">WHERE</span> <span class="tbl">category</span> <span class="kw">NOT IN</span> (<span class="str">'Electronics'</span>, <span class="str">'Toys'</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p><code>NOT IN</code> with a subquery that returns any NULL will return 0 rows — because <code>x NOT IN (1, 2, NULL)</code> is always unknown. Use <code>NOT EXISTS</code> or filter NULLs from the subquery.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="28">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q28</span>
+      <span class="q-text">What is COALESCE and when do you use it?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><code>COALESCE</code> returns the first non-NULL value from a list. Perfect for providing defaults when a column might be NULL.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">name</span>, <span class="fn">COALESCE</span>(<span class="tbl">phone</span>, <span class="tbl">mobile</span>, <span class="str">'No contact'</span>) <span class="kw">AS</span> contact
+<span class="kw">FROM</span> <span class="tbl">customers</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>IFNULL</code> (MySQL-specific) when <code>COALESCE</code> is the portable, standard alternative that accepts more than two arguments.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="29">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q29</span>
+      <span class="q-text">How do you use CASE expressions?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">name</span>, <span class="tbl">salary</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="tbl">salary</span> &lt; <span class="num">40000</span> <span class="kw">THEN</span> <span class="str">'Junior'</span>
+    <span class="kw">WHEN</span> <span class="tbl">salary</span> &lt; <span class="num">80000</span> <span class="kw">THEN</span> <span class="str">'Mid'</span>
+    <span class="kw">ELSE</span> <span class="str">'Senior'</span>
+  <span class="kw">END</span> <span class="kw">AS</span> level
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting the <code>END</code> keyword at the close of a CASE expression — a very common syntax error.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="30">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q30</span>
+      <span class="q-text">How do you filter on date columns?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">orders</span>
+<span class="kw">WHERE</span> <span class="tbl">order_date</span> &gt;= <span class="str">'2024-01-01'</span>
+  <span class="kw">AND</span> <span class="tbl">order_date</span> &lt; <span class="str">'2025-01-01'</span>;
+
+<span class="cm">-- Or using BETWEEN (inclusive):</span>
+<span class="kw">WHERE</span> <span class="tbl">order_date</span> <span class="kw">BETWEEN</span> <span class="str">'2024-01-01'</span> <span class="kw">AND</span> <span class="str">'2024-12-31'</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Wrapping a date column in a function like <code>YEAR(order_date) = 2024</code> — this prevents index usage. Compare against a date range directly instead.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: JOINS ======================== -->
+<div class="section" id="sec-joins">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <div class="section-title">JOINs</div>
+    <div class="section-count">Q31–Q40</div>
+  </div>
+
+  <div class="q-card" data-q="31">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q31</span>
+      <span class="q-text">What is an INNER JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Returns only rows where there is a match in <em>both</em> tables.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">o</span>.id, <span class="tbl">c</span>.name
+<span class="kw">FROM</span>   <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">INNER JOIN</span> <span class="tbl">customers</span> <span class="tbl">c</span> <span class="kw">ON</span> <span class="tbl">o</span>.customer_id = <span class="tbl">c</span>.id;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Not knowing that <code>JOIN</code> alone defaults to <code>INNER JOIN</code>. Rows without a match in either table are silently excluded — beginners are surprised when they lose rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="32">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q32</span>
+      <span class="q-text">What is a LEFT JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Returns all rows from the left table, with NULL for columns in the right table where there's no match.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">c</span>.name, <span class="tbl">o</span>.id <span class="kw">AS</span> order_id
+<span class="kw">FROM</span>   <span class="tbl">customers</span> <span class="tbl">c</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">orders</span> <span class="tbl">o</span> <span class="kw">ON</span> <span class="tbl">c</span>.id = <span class="tbl">o</span>.customer_id;
+<span class="cm">-- Customers without orders appear with order_id = NULL</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Putting a filter on the right table in WHERE instead of in ON. <code>WHERE o.status = 'shipped'</code> after a LEFT JOIN converts it into an INNER JOIN, losing unmatched rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="33">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q33</span>
+      <span class="q-text">What is the difference between LEFT and RIGHT JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">LEFT JOIN keeps all rows from the left (first) table. RIGHT JOIN keeps all rows from the right (second) table. Any RIGHT JOIN can be rewritten as a LEFT JOIN by swapping the table order — most developers prefer LEFT JOIN for consistency.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Mixing LEFT and RIGHT JOINs in the same query — it becomes very hard to reason about. Stick to LEFT JOINs and reorder tables instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="34">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q34</span>
+      <span class="q-text">What is a FULL OUTER JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Returns all rows from both tables. Where there's no match, the other side's columns are NULL.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">a</span>.id, <span class="tbl">b</span>.id
+<span class="kw">FROM</span> <span class="tbl">table_a</span> <span class="tbl">a</span>
+<span class="kw">FULL OUTER JOIN</span> <span class="tbl">table_b</span> <span class="tbl">b</span> <span class="kw">ON</span> <span class="tbl">a</span>.id = <span class="tbl">b</span>.id;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>MySQL doesn't support FULL OUTER JOIN natively. You need to simulate it with a LEFT JOIN UNION ALL RIGHT JOIN (excluding already-matched rows).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="35">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q35</span>
+      <span class="q-text">What is a CROSS JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Returns the Cartesian product — every row from table A paired with every row from table B. 5 × 4 = 20 rows output. Use deliberately for generating combinations.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">colors</span>.name, <span class="tbl">sizes</span>.name
+<span class="kw">FROM</span> <span class="tbl">colors</span>
+<span class="kw">CROSS JOIN</span> <span class="tbl">sizes</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Accidentally creating a cross join by forgetting the ON clause in a regular JOIN, or by listing two tables with a comma: <code>FROM table_a, table_b</code> with no WHERE condition.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="36">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q36</span>
+      <span class="q-text">How do you join a table to itself (self-join)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Find each employee and their manager's name</span>
+<span class="kw">SELECT</span> <span class="tbl">e</span>.name <span class="kw">AS</span> employee,
+       <span class="tbl">m</span>.name <span class="kw">AS</span> manager
+<span class="kw">FROM</span>   <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> <span class="tbl">m</span> <span class="kw">ON</span> <span class="tbl">e</span>.manager_id = <span class="tbl">m</span>.id;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Not using distinct aliases (e and m) for each instance of the table — without aliases the query is ambiguous and will error.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="37">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q37</span>
+      <span class="q-text">How do you join on multiple conditions?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> *
+<span class="kw">FROM</span>   <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">JOIN</span>   <span class="tbl">promotions</span> <span class="tbl">p</span>
+  <span class="kw">ON</span>   <span class="tbl">o</span>.promo_code = <span class="tbl">p</span>.code
+ <span class="kw">AND</span>  <span class="tbl">o</span>.order_date <span class="kw">BETWEEN</span> <span class="tbl">p</span>.start_date <span class="kw">AND</span> <span class="tbl">p</span>.end_date;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Putting the extra condition in WHERE instead of ON for an OUTER JOIN — this inadvertently converts the outer join to an inner join.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="38">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q38</span>
+      <span class="q-text">How do you join three or more tables?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> <span class="tbl">o</span>.id, <span class="tbl">c</span>.name, <span class="tbl">p</span>.title
+<span class="kw">FROM</span>   <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">JOIN</span>   <span class="tbl">customers</span> <span class="tbl">c</span> <span class="kw">ON</span> <span class="tbl">o</span>.customer_id = <span class="tbl">c</span>.id
+<span class="kw">JOIN</span>   <span class="tbl">products</span>  <span class="tbl">p</span> <span class="kw">ON</span> <span class="tbl">o</span>.product_id  = <span class="tbl">p</span>.id;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Joining three tables but providing only one ON condition — leaving one table completely unconstrained and causing an unintentional cross join.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="39">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q39</span>
+      <span class="q-text">What is the difference between ON and WHERE in a JOIN?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><code>ON</code> defines how tables are linked (the join condition). <code>WHERE</code> filters the result after the join. For INNER JOINs they're interchangeable. For OUTER JOINs, conditions on the outer table must go in ON, not WHERE, to avoid losing rows.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Filtering on a right-table column in WHERE after a LEFT JOIN — rows that should be NULL-padded get excluded instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="40">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q40</span>
+      <span class="q-text">How do you find rows in one table that have no match in another?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Customers who have never placed an order</span>
+<span class="kw">SELECT</span> <span class="tbl">c</span>.*
+<span class="kw">FROM</span>   <span class="tbl">customers</span> <span class="tbl">c</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">orders</span> <span class="tbl">o</span> <span class="kw">ON</span> <span class="tbl">c</span>.id = <span class="tbl">o</span>.customer_id
+<span class="kw">WHERE</span>  <span class="tbl">o</span>.id <span class="kw">IS NULL</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using NOT IN with a subquery that might return NULLs — which silently returns 0 rows. The LEFT JOIN + IS NULL or NOT EXISTS pattern is safer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: AGGREGATES ======================== -->
+<div class="section" id="sec-aggregate">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div class="section-title">Aggregate Functions</div>
+    <div class="section-count">Q41–Q50</div>
+  </div>
+
+  <div class="q-card" data-q="41">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q41</span>
+      <span class="q-text">What are the main aggregate functions?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>
+  <span class="fn">COUNT</span>(*),       <span class="cm">-- count rows</span>
+  <span class="fn">SUM</span>(<span class="tbl">salary</span>),   <span class="cm">-- total</span>
+  <span class="fn">AVG</span>(<span class="tbl">salary</span>),   <span class="cm">-- average</span>
+  <span class="fn">MIN</span>(<span class="tbl">salary</span>),   <span class="cm">-- smallest</span>
+  <span class="fn">MAX</span>(<span class="tbl">salary</span>)    <span class="cm">-- largest</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p><code>COUNT(*)</code> counts all rows including NULLs. <code>COUNT(column)</code> only counts non-NULL values. Use the right one for your use case.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="42">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q42</span>
+      <span class="q-text">How do you group results with GROUP BY?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>   <span class="tbl">department</span>, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> headcount
+<span class="kw">FROM</span>     <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="tbl">department</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Including a non-aggregated column in SELECT that's not in GROUP BY. Standard SQL requires every non-aggregate column in SELECT to appear in GROUP BY.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="43">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q43</span>
+      <span class="q-text">How do you filter groups with HAVING?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>   <span class="tbl">department</span>, <span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> avg_sal
+<span class="kw">FROM</span>     <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="tbl">department</span>
+<span class="kw">HAVING</span>   <span class="fn">AVG</span>(<span class="tbl">salary</span>) &gt; <span class="num">60000</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using WHERE to filter on an aggregate result: <code>WHERE AVG(salary) > 60000</code> throws an error. WHERE filters rows before grouping; HAVING filters groups after aggregation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="44">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q44</span>
+      <span class="q-text">What is the SQL query execution order?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Logical order of clause processing:</p>
+        <pre><span class="num">1</span>. <span class="kw">FROM</span>     <span class="cm">-- which table(s)</span>
+<span class="num">2</span>. <span class="kw">JOIN</span>     <span class="cm">-- combine tables</span>
+<span class="num">3</span>. <span class="kw">WHERE</span>    <span class="cm">-- filter rows</span>
+<span class="num">4</span>. <span class="kw">GROUP BY</span> <span class="cm">-- group rows</span>
+<span class="num">5</span>. <span class="kw">HAVING</span>   <span class="cm">-- filter groups</span>
+<span class="num">6</span>. <span class="kw">SELECT</span>   <span class="cm">-- pick columns</span>
+<span class="num">7</span>. <span class="kw">ORDER BY</span> <span class="cm">-- sort</span>
+<span class="num">8</span>. <span class="kw">LIMIT</span>    <span class="cm">-- trim rows</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Thinking SELECT runs first because it's written first. SELECT aliases are not available in WHERE or GROUP BY (they haven't been defined yet at that point).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="45">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q45</span>
+      <span class="q-text">How do COUNT(*) and COUNT(column) differ?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>
+  <span class="fn">COUNT</span>(*)             <span class="cm">-- counts ALL rows (incl. NULLs): 10</span>
+  <span class="fn">COUNT</span>(<span class="tbl">email</span>)        <span class="cm">-- counts non-NULL emails: maybe 8</span>
+  <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> <span class="tbl">dept</span>) <span class="cm">-- unique departments</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>COUNT(column)</code> expecting the same result as <code>COUNT(*)</code>, then being confused when the numbers differ due to NULL values in that column.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="46">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q46</span>
+      <span class="q-text">How do you group by multiple columns?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>   <span class="tbl">department</span>, <span class="tbl">job_title</span>, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> count
+<span class="kw">FROM</span>     <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="tbl">department</span>, <span class="tbl">job_title</span>
+<span class="kw">ORDER BY</span> <span class="tbl">department</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Including one of the grouping columns in SELECT but omitting it from GROUP BY — produces an error in strict SQL mode.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="47">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q47</span>
+      <span class="q-text">How does AVG handle NULL values?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">AVG (and most aggregate functions) ignore NULL values. If a column has 10 rows but 3 are NULL, AVG divides the sum of the 7 non-NULL values by 7.</p>
+        <pre><span class="cm">-- To treat NULL as 0 before averaging:</span>
+<span class="fn">AVG</span>(<span class="fn">COALESCE</span>(<span class="tbl">score</span>, <span class="num">0</span>))</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Assuming NULL counts as 0 in AVG. It doesn't — NULLs are excluded from the denominator, which can make the average misleadingly high.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="48">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q48</span>
+      <span class="q-text">What are window functions?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Window functions perform calculations across a set of rows related to the current row, without collapsing them into a group. They use the OVER() clause.</p>
+        <pre><span class="kw">SELECT</span> name, salary,
+  <span class="fn">RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rank
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Confusing window functions with GROUP BY — GROUP BY collapses rows, window functions keep all rows and add a computed column alongside.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="49">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q49</span>
+      <span class="q-text">What is PARTITION BY in a window function?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">PARTITION BY divides rows into groups (partitions) for the window function, similar to GROUP BY but without collapsing rows.</p>
+        <pre><span class="kw">SELECT</span> name, department, salary,
+  <span class="fn">RANK</span>() <span class="kw">OVER</span> (
+    <span class="kw">PARTITION BY</span> department
+    <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>
+  ) <span class="kw">AS</span> dept_rank
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Omitting PARTITION BY and getting a rank across the entire table rather than within each department.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="50">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q50</span>
+      <span class="q-text">What is the difference between RANK, DENSE_RANK, and ROW_NUMBER?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- For salaries: 90k, 90k, 80k</span>
+<span class="fn">ROW_NUMBER</span>()  <span class="cm">→ 1, 2, 3   (always unique)</span>
+<span class="fn">RANK</span>()        <span class="cm">→ 1, 1, 3   (gap after tie)</span>
+<span class="fn">DENSE_RANK</span>()  <span class="cm">→ 1, 1, 2   (no gap after tie)</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using RANK when you need DENSE_RANK, then being confused why the numbering skips (e.g., goes 1, 1, 3 instead of 1, 1, 2).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: DML ======================== -->
+<div class="section" id="sec-dml">
+  <div class="section-header">
+    <div class="section-icon">✏️</div>
+    <div class="section-title">DML — Modifying Data</div>
+    <div class="section-count">Q51–Q60</div>
+  </div>
+
+  <div class="q-card" data-q="51">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q51</span>
+      <span class="q-text">How do you insert a new row?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">INSERT INTO</span> <span class="tbl">users</span> (<span class="tbl">name</span>, <span class="tbl">email</span>, <span class="tbl">age</span>)
+<span class="kw">VALUES</span> (<span class="str">'Alice'</span>, <span class="str">'alice@example.com'</span>, <span class="num">30</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Omitting the column list: <code>INSERT INTO users VALUES (...)</code>. If the table structure ever changes, this breaks. Always list the target columns explicitly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="52">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q52</span>
+      <span class="q-text">How do you insert multiple rows at once?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">INSERT INTO</span> <span class="tbl">products</span> (<span class="tbl">name</span>, <span class="tbl">price</span>)
+<span class="kw">VALUES</span>
+  (<span class="str">'Widget'</span>, <span class="num">9.99</span>),
+  (<span class="str">'Gadget'</span>, <span class="num">24.99</span>),
+  (<span class="str">'Doohickey'</span>, <span class="num">4.99</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Writing separate INSERT statements for each row in a loop — extremely slow for bulk data. Use multi-row INSERT or bulk loading tools instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="53">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q53</span>
+      <span class="q-text">How do you update existing rows?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">UPDATE</span> <span class="tbl">employees</span>
+<span class="kw">SET</span>    <span class="tbl">salary</span> = <span class="tbl">salary</span> * <span class="num">1.05</span>,
+       <span class="tbl">updated_at</span> = <span class="fn">NOW</span>()
+<span class="kw">WHERE</span>  <span class="tbl">department</span> = <span class="str">'Engineering'</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Running UPDATE without a WHERE clause — updates <em>every row</em> in the table. Always test your WHERE filter with a SELECT first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="54">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q54</span>
+      <span class="q-text">How do you delete rows?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">DELETE FROM</span> <span class="tbl">logs</span>
+<span class="kw">WHERE</span> <span class="tbl">created_at</span> &lt; <span class="str">'2023-01-01'</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p><code>DELETE FROM logs</code> without WHERE deletes all rows but keeps the table. This is often done accidentally. Run a SELECT with the same WHERE first to confirm.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="55">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q55</span>
+      <span class="q-text">What is the difference between DELETE, TRUNCATE, and DROP?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><strong>DELETE</strong> — removes specific rows; can be rolled back; fires triggers; slow for large datasets.<br>
+        <strong>TRUNCATE</strong> — removes all rows; faster; usually cannot be rolled back; resets auto-increment.<br>
+        <strong>DROP</strong> — removes the entire table structure and all data permanently.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using DROP when TRUNCATE was intended, and vice versa. DROP deletes the table itself — you'd have to recreate it. TRUNCATE only empties the data.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="56">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q56</span>
+      <span class="q-text">How do you insert data from another table (INSERT INTO … SELECT)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">INSERT INTO</span> <span class="tbl">archive_orders</span> (<span class="tbl">id</span>, <span class="tbl">customer_id</span>, <span class="tbl">total</span>)
+<span class="kw">SELECT</span> <span class="tbl">id</span>, <span class="tbl">customer_id</span>, <span class="tbl">total</span>
+<span class="kw">FROM</span>   <span class="tbl">orders</span>
+<span class="kw">WHERE</span>  <span class="tbl">status</span> = <span class="str">'completed'</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Column count or type mismatch between the INSERT column list and the SELECT output, causing a runtime error.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="57">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q57</span>
+      <span class="q-text">What is UPSERT (INSERT OR UPDATE)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">UPSERT inserts a row if it doesn't exist, or updates it if it does — based on a unique key conflict.</p>
+        <pre><span class="cm">-- PostgreSQL</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">settings</span> (<span class="tbl">key</span>, <span class="tbl">value</span>)
+<span class="kw">VALUES</span> (<span class="str">'theme'</span>, <span class="str">'dark'</span>)
+<span class="kw">ON CONFLICT</span> (<span class="tbl">key</span>) <span class="kw">DO UPDATE</span>
+  <span class="kw">SET</span> <span class="tbl">value</span> = <span class="kw">EXCLUDED</span>.<span class="tbl">value</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Doing a SELECT then INSERT or UPDATE in application code — this is a race condition. Use the database's native UPSERT (ON CONFLICT or MERGE) for atomicity.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="58">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q58</span>
+      <span class="q-text">What are transactions and why do they matter?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A transaction is a group of SQL statements that execute as a single unit. Either all succeed (COMMIT) or all are undone (ROLLBACK), ensuring data consistency.</p>
+        <pre><span class="kw">BEGIN</span>;
+  <span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> balance = balance - <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+  <span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> balance = balance + <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">2</span>;
+<span class="kw">COMMIT</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Not wrapping related updates in a transaction. If the second UPDATE fails, the first still committed — leaving data in an inconsistent state (money vanished).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="59">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q59</span>
+      <span class="q-text">How do you update with data from another table?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- PostgreSQL</span>
+<span class="kw">UPDATE</span> <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">SET</span>    <span class="tbl">discount</span> = <span class="tbl">p</span>.discount_rate
+<span class="kw">FROM</span>   <span class="tbl">promotions</span> <span class="tbl">p</span>
+<span class="kw">WHERE</span>  <span class="tbl">o</span>.promo_code = <span class="tbl">p</span>.code;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>The syntax for UPDATE with JOIN differs between MySQL and PostgreSQL. In MySQL you write: <code>UPDATE orders o JOIN promotions p ON … SET o.discount = …</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="60">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q60</span>
+      <span class="q-text">How do you safely test a destructive query before running it?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Wrap it in a transaction, check the row count, then ROLLBACK:</p>
+        <pre><span class="kw">BEGIN</span>;
+<span class="kw">DELETE FROM</span> <span class="tbl">users</span> <span class="kw">WHERE</span> <span class="tbl">status</span> = <span class="str">'inactive'</span>;
+<span class="cm">-- Check: does the row count look right?</span>
+<span class="kw">ROLLBACK</span>; <span class="cm">-- Undo — nothing was actually deleted</span>
+<span class="cm">-- If it looks right, re-run with COMMIT instead</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Running DELETE or UPDATE directly in production without testing. Always preview with SELECT first, then wrap in a transaction you can ROLLBACK.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: DDL ======================== -->
+<div class="section" id="sec-ddl">
+  <div class="section-header">
+    <div class="section-icon">🏛️</div>
+    <div class="section-title">DDL — Defining Structure</div>
+    <div class="section-count">Q61–Q70</div>
+  </div>
+
+  <div class="q-card" data-q="61">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q61</span>
+      <span class="q-text">How do you create a table?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">CREATE TABLE</span> <span class="tbl">customers</span> (
+  <span class="tbl">id</span>         <span class="kw">SERIAL PRIMARY KEY</span>,
+  <span class="tbl">name</span>       <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+  <span class="tbl">email</span>      <span class="kw">VARCHAR</span>(<span class="num">255</span>) <span class="kw">UNIQUE NOT NULL</span>,
+  <span class="tbl">created_at</span> <span class="kw">TIMESTAMP DEFAULT NOW</span>()
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting NOT NULL on required columns. Without it, columns accept NULL by default, leading to data quality issues down the line.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="62">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q62</span>
+      <span class="q-text">How do you add a column to an existing table?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">ALTER TABLE</span> <span class="tbl">customers</span>
+<span class="kw">ADD COLUMN</span>  <span class="tbl">phone</span> <span class="kw">VARCHAR</span>(<span class="num">20</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Adding a NOT NULL column without a DEFAULT to a table that already has rows — this fails because existing rows can't satisfy the constraint. Add a DEFAULT or backfill values first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="63">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q63</span>
+      <span class="q-text">How do you rename a column?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- PostgreSQL / MySQL 8+</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">customers</span>
+<span class="kw">RENAME COLUMN</span> <span class="tbl">phone</span> <span class="kw">TO</span> <span class="tbl">phone_number</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Renaming a column without updating application code, stored procedures, and views that reference the old name — everything breaks silently.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="64">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q64</span>
+      <span class="q-text">How do you drop a column?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">ALTER TABLE</span> <span class="tbl">customers</span>
+<span class="kw">DROP COLUMN</span> <span class="tbl">old_field</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Dropping a column that is referenced by a foreign key, index, or view. Drop those dependencies first, or use <code>CASCADE</code> carefully.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="65">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q65</span>
+      <span class="q-text">What is an index and why use one?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">An index is a data structure that speeds up data retrieval on a column, similar to an index in a book. It makes SELECT queries faster but slightly slows INSERT/UPDATE/DELETE.</p>
+        <pre><span class="kw">CREATE INDEX</span> idx_email <span class="kw">ON</span> <span class="tbl">users</span>(<span class="tbl">email</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Adding indexes on every column "just in case." Too many indexes slow down writes and waste storage. Index columns that appear in WHERE, JOIN ON, and ORDER BY clauses on large tables.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="66">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q66</span>
+      <span class="q-text">What is a VIEW?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A view is a saved SELECT query that behaves like a virtual table. It doesn't store data itself but shows the result of the underlying query each time it's accessed.</p>
+        <pre><span class="kw">CREATE VIEW</span> <span class="tbl">active_customers</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">customers</span>
+<span class="kw">WHERE</span> <span class="tbl">status</span> = <span class="str">'active'</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Treating a view as a performance optimization — a regular view re-executes its query every time. For performance, use a materialized view (if supported) or a real table.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="67">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q67</span>
+      <span class="q-text">What is AUTO_INCREMENT / SERIAL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Automatically generates a unique integer for a primary key column on each new row. MySQL uses <code>AUTO_INCREMENT</code>; PostgreSQL uses <code>SERIAL</code> or <code>GENERATED ALWAYS AS IDENTITY</code>.</p>
+        <pre><span class="cm">-- MySQL</span>
+<span class="tbl">id</span> <span class="kw">INT AUTO_INCREMENT PRIMARY KEY</span>
+
+<span class="cm">-- PostgreSQL</span>
+<span class="tbl">id</span> <span class="kw">SERIAL PRIMARY KEY</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Assuming auto-increment IDs are always sequential and gapless. Rolled-back transactions leave gaps — don't use them to count rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="68">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q68</span>
+      <span class="q-text">How do you create a table only if it doesn't already exist?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">CREATE TABLE IF NOT EXISTS</span> <span class="tbl">audit_log</span> (
+  <span class="tbl">id</span>         <span class="kw">SERIAL PRIMARY KEY</span>,
+  <span class="tbl">action</span>     <span class="kw">TEXT</span>,
+  <span class="tbl">created_at</span> <span class="kw">TIMESTAMP DEFAULT NOW</span>()
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Running CREATE TABLE without IF NOT EXISTS in scripts that run repeatedly — the script errors on the second run when the table already exists.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="69">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q69</span>
+      <span class="q-text">What data types should you use for money/currency?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Use <code>DECIMAL(precision, scale)</code> or <code>NUMERIC</code> for exact monetary values. Never use FLOAT or DOUBLE — they have floating-point rounding errors.</p>
+        <pre><span class="tbl">price</span> <span class="kw">DECIMAL</span>(<span class="num">10</span>, <span class="num">2</span>)  <span class="cm">-- up to 99,999,999.99</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Storing currency as FLOAT: <code>0.1 + 0.2 = 0.30000000000000004</code> in floating point. This causes wrong totals in financial calculations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="70">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q70</span>
+      <span class="q-text">What is normalization?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Normalization is the process of organizing tables to reduce data redundancy and improve integrity. Common normal forms: 1NF (atomic values, no repeating groups), 2NF (no partial dependency), 3NF (no transitive dependency).</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Over-normalizing to the point where every query requires 8 JOINs. Real-world databases balance normalization with query performance — some denormalization is acceptable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: SUBQUERIES ======================== -->
+<div class="section" id="sec-subquery">
+  <div class="section-header">
+    <div class="section-icon">🪆</div>
+    <div class="section-title">Subqueries &amp; CTEs</div>
+    <div class="section-count">Q71–Q80</div>
+  </div>
+
+  <div class="q-card" data-q="71">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q71</span>
+      <span class="q-text">What is a subquery?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A subquery is a SELECT statement nested inside another SQL statement. It can appear in SELECT, FROM, WHERE, or HAVING.</p>
+        <pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> salary &gt; (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> <span class="tbl">employees</span>
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using a subquery that returns multiple rows where a scalar (single value) is expected — causes a "subquery returns more than 1 row" error.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="72">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q72</span>
+      <span class="q-text">What is a CTE (Common Table Expression)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A CTE defines a named temporary result set using WITH, making complex queries more readable.</p>
+        <pre><span class="kw">WITH</span> <span class="tbl">avg_salaries</span> <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> department, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_sal
+  <span class="kw">FROM</span>   <span class="tbl">employees</span>
+  <span class="kw">GROUP BY</span> department
+)
+<span class="kw">SELECT</span> <span class="tbl">e</span>.name, <span class="tbl">a</span>.avg_sal
+<span class="kw">FROM</span>   <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span>   <span class="tbl">avg_salaries</span> <span class="tbl">a</span> <span class="kw">ON</span> <span class="tbl">e</span>.department = <span class="tbl">a</span>.department;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Assuming CTEs are always faster than subqueries. In many databases (PostgreSQL pre-12, MySQL), CTEs are optimization fences — the planner can't push predicates into them.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="73">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q73</span>
+      <span class="q-text">What is a correlated subquery?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A correlated subquery references a column from the outer query and is re-executed for each outer row.</p>
+        <pre><span class="kw">SELECT</span> <span class="tbl">e</span>.name, <span class="tbl">e</span>.salary
+<span class="kw">FROM</span>   <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">WHERE</span>  <span class="tbl">e</span>.salary = (
+  <span class="kw">SELECT</span> <span class="fn">MAX</span>(salary)
+  <span class="kw">FROM</span>   <span class="tbl">employees</span>
+  <span class="kw">WHERE</span>  department = <span class="tbl">e</span>.department  <span class="cm">-- outer ref</span>
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Correlated subqueries run once per row — on large tables this is extremely slow. Use window functions or a JOIN with GROUP BY instead for better performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="74">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q74</span>
+      <span class="q-text">What is the difference between IN and EXISTS?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><code>IN</code> materializes a list of values. <code>EXISTS</code> short-circuits as soon as one match is found. EXISTS is usually faster for large subquery results and handles NULLs more safely.</p>
+        <pre><span class="cm">-- IN approach</span>
+<span class="kw">WHERE</span> customer_id <span class="kw">IN</span> (<span class="kw">SELECT</span> id <span class="kw">FROM</span> <span class="tbl">vip_customers</span>)
+
+<span class="cm">-- EXISTS approach (generally preferred)</span>
+<span class="kw">WHERE EXISTS</span> (
+  <span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tbl">vip_customers</span>
+  <span class="kw">WHERE</span> id = orders.customer_id
+)</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>NOT IN</code> when the subquery might return NULL — this causes the entire WHERE clause to return nothing. Use <code>NOT EXISTS</code> instead.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="75">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q75</span>
+      <span class="q-text">How do you use a subquery in FROM (derived table)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span> dept, avg_sal
+<span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> department <span class="kw">AS</span> dept, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_sal
+  <span class="kw">FROM</span>   <span class="tbl">employees</span>
+  <span class="kw">GROUP BY</span> department
+) <span class="kw">AS</span> dept_avgs
+<span class="kw">WHERE</span> avg_sal &gt; <span class="num">70000</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting to give the derived table (subquery in FROM) an alias — most databases require it: <code>… AS dept_avgs</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="76">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q76</span>
+      <span class="q-text">What is a recursive CTE?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A recursive CTE references itself, allowing traversal of hierarchical data (org charts, category trees).</p>
+        <pre><span class="kw">WITH RECURSIVE</span> <span class="tbl">org</span> <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> id, name, manager_id, <span class="num">0</span> <span class="kw">AS</span> level
+  <span class="kw">FROM</span>   <span class="tbl">employees</span> <span class="kw">WHERE</span> manager_id <span class="kw">IS NULL</span>
+  <span class="kw">UNION ALL</span>
+  <span class="kw">SELECT</span> e.id, e.name, e.manager_id, o.level + <span class="num">1</span>
+  <span class="kw">FROM</span>   <span class="tbl">employees</span> e
+  <span class="kw">JOIN</span>   <span class="tbl">org</span> o <span class="kw">ON</span> e.manager_id = o.id
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">org</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Creating an infinite loop by not having a proper termination condition. Always ensure the recursive part eventually produces no new rows.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="77">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q77</span>
+      <span class="q-text">How do you use UNION and UNION ALL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- UNION removes duplicates (slower)</span>
+<span class="kw">SELECT</span> email <span class="kw">FROM</span> <span class="tbl">customers</span>
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> email <span class="kw">FROM</span> <span class="tbl">newsletter_signups</span>;
+
+<span class="cm">-- UNION ALL keeps all rows (faster)</span>
+<span class="kw">SELECT</span> email <span class="kw">FROM</span> <span class="tbl">customers</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> email <span class="kw">FROM</span> <span class="tbl">newsletter_signups</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using UNION when you don't need deduplication — it's slower because it performs a sort to remove duplicates. Prefer UNION ALL unless duplicates must be removed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="78">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q78</span>
+      <span class="q-text">What are the rules for UNION queries?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Both SELECT statements must have the same number of columns, and corresponding columns must have compatible data types. The column names in the result come from the first SELECT.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Having a different number of columns in each SELECT, or mismatching incompatible types (e.g., joining a text column with an integer column).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="79">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q79</span>
+      <span class="q-text">How do you use ANY and ALL with subqueries?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- ANY: true if condition is true for at least one value</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">products</span>
+<span class="kw">WHERE</span> price &gt; <span class="kw">ANY</span> (<span class="kw">SELECT</span> price <span class="kw">FROM</span> <span class="tbl">discounted</span>);
+
+<span class="cm">-- ALL: true if condition is true for every value</span>
+<span class="kw">WHERE</span> price &gt; <span class="kw">ALL</span> (<span class="kw">SELECT</span> price <span class="kw">FROM</span> <span class="tbl">discounted</span>);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using <code>&gt; ALL</code> against a subquery that returns an empty set — this returns TRUE for every row (vacuous truth), which is usually not the intended behavior.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="80">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q80</span>
+      <span class="q-text">When should you use a CTE instead of a subquery?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Use a CTE when: the same result set is referenced multiple times, you need recursive queries, or the query is complex and readability matters. Use a subquery for simple one-off inline results.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Always defaulting to subqueries and ending up with deeply nested, unreadable SQL. CTEs make complex logic far easier to maintain and debug.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: ADVANCED ======================== -->
+<div class="section" id="sec-advanced">
+  <div class="section-header">
+    <div class="section-icon">🚀</div>
+    <div class="section-title">Advanced Concepts</div>
+    <div class="section-count">Q81–Q90</div>
+  </div>
+
+  <div class="q-card" data-q="81">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q81</span>
+      <span class="q-text">What is a stored procedure?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A stored procedure is a reusable block of SQL code saved in the database that can be called by name. It can accept parameters and contain logic like loops and conditionals.</p>
+        <pre><span class="kw">CREATE PROCEDURE</span> <span class="fn">give_raise</span>(dept <span class="kw">TEXT</span>, pct <span class="kw">DECIMAL</span>)
+<span class="kw">LANGUAGE</span> plpgsql <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">UPDATE</span> <span class="tbl">employees</span>
+  <span class="kw">SET</span> salary = salary * (<span class="num">1</span> + pct/<span class="num">100</span>)
+  <span class="kw">WHERE</span> department = dept;
+<span class="kw">END</span>;
+$$;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Putting complex business logic inside stored procedures — it becomes hard to version-control, test, and debug compared to application-layer code.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="82">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q82</span>
+      <span class="q-text">What is a trigger?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A trigger is SQL code that automatically executes in response to a data event (INSERT, UPDATE, DELETE) on a table — useful for auditing, enforcing rules, or cascading changes.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Creating triggers that fire other triggers — "trigger chains" are extremely hard to debug and can cause infinite loops or unexpected side effects.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="83">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q83</span>
+      <span class="q-text">What is SQL injection and how do you prevent it?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">SQL injection is when malicious SQL code is inserted into user input to manipulate queries. Prevent it with <strong>parameterized queries</strong> (prepared statements) — never concatenate user input into SQL strings.</p>
+        <pre><span class="cm">-- DANGEROUS (never do this):</span>
+query = <span class="str">"SELECT * FROM users WHERE name = '"</span> + userInput + <span class="str">"'"</span>
+
+<span class="cm">-- SAFE (parameterized):</span>
+query = <span class="str">"SELECT * FROM users WHERE name = $1"</span>
+execute(query, [userInput])</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Thinking that escaping quotes is enough protection. Use parameterized queries — they separate SQL code from data entirely.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="84">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q84</span>
+      <span class="q-text">What is an EXPLAIN / query plan?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">EXPLAIN shows how the database engine will execute a query — which indexes it uses, join strategies, estimated row counts. Use it to diagnose slow queries.</p>
+        <pre><span class="kw">EXPLAIN ANALYZE</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">orders</span>
+<span class="kw">WHERE</span> customer_id = <span class="num">42</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Never looking at query plans when queries are slow, and instead guessing at the problem. EXPLAIN ANALYZE is the first tool to reach for with slow queries.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="85">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q85</span>
+      <span class="q-text">What is the N+1 query problem?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">The N+1 problem occurs when code executes 1 query to get N records, then N additional queries to get related data — one per record. Fix it with a single JOIN or by batching lookups.</p>
+        <pre><span class="cm">-- N+1: fetch 100 orders, then 100 customer queries</span>
+<span class="cm">-- Fix: single JOIN</span>
+<span class="kw">SELECT</span> <span class="tbl">o</span>.*, <span class="tbl">c</span>.name
+<span class="kw">FROM</span>   <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">JOIN</span>   <span class="tbl">customers</span> <span class="tbl">c</span> <span class="kw">ON</span> <span class="tbl">o</span>.customer_id = <span class="tbl">c</span>.id;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Looping over query results in application code and firing a new SQL query inside the loop — this is the N+1 pattern and is extremely common with ORMs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="86">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q86</span>
+      <span class="q-text">What is a composite index?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">An index on multiple columns. Useful when queries frequently filter on a combination of columns.</p>
+        <pre><span class="kw">CREATE INDEX</span> idx_dept_salary
+<span class="kw">ON</span> <span class="tbl">employees</span>(<span class="tbl">department</span>, <span class="tbl">salary</span>);
+
+<span class="cm">-- This helps queries that filter on department,</span>
+<span class="cm">-- or department + salary (left-prefix rule)</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Putting the lower-selectivity column first in the index. For <code>(department, salary)</code>, filtering on salary alone won't use the index because of the left-prefix rule.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="87">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q87</span>
+      <span class="q-text">What is a materialized view?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A materialized view stores the query result physically on disk. Unlike a regular view, it doesn't re-run the query on each access — you refresh it periodically. Great for complex aggregations that are queried often.</p>
+        <pre><span class="kw">CREATE MATERIALIZED VIEW</span> <span class="tbl">monthly_sales</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="fn">DATE_TRUNC</span>(<span class="str">'month'</span>, order_date), <span class="fn">SUM</span>(total)
+<span class="kw">FROM</span>   <span class="tbl">orders</span>
+<span class="kw">GROUP BY</span> <span class="num">1</span>;
+
+<span class="kw">REFRESH MATERIALIZED VIEW</span> <span class="tbl">monthly_sales</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Forgetting to REFRESH the materialized view after data changes, and querying stale data without realizing it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="88">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q88</span>
+      <span class="q-text">What is a deadlock?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">A deadlock occurs when two transactions each hold a lock the other needs, causing them to wait on each other forever. The database detects and kills one transaction.</p>
+        <pre><span class="cm">-- Transaction A: locks row 1, wants row 2</span>
+<span class="cm">-- Transaction B: locks row 2, wants row 1</span>
+<span class="cm">-- → Deadlock!</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Not handling deadlock errors in application code. Deadlocks are normal — design your code to catch the error and retry the transaction.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="89">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q89</span>
+      <span class="q-text">What are ACID properties?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><strong>Atomicity</strong> — all or nothing.<br>
+        <strong>Consistency</strong> — data always moves from one valid state to another.<br>
+        <strong>Isolation</strong> — concurrent transactions don't interfere.<br>
+        <strong>Durability</strong> — committed data survives system failures.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Confusing Isolation with Consistency. Isolation is about concurrent transactions; Consistency is about data integrity rules (constraints, triggers) being maintained.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="90">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q90</span>
+      <span class="q-text">What is pagination in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- OFFSET pagination (simple but slow on large offsets)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">posts</span>
+<span class="kw">ORDER BY</span> id
+<span class="kw">LIMIT</span> <span class="num">20</span> <span class="kw">OFFSET</span> <span class="num">40</span>;  <span class="cm">-- page 3</span>
+
+<span class="cm">-- Keyset / cursor pagination (fast, scalable)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">posts</span>
+<span class="kw">WHERE</span> id &gt; <span class="num">1234</span>   <span class="cm">-- last seen id</span>
+<span class="kw">ORDER BY</span> id
+<span class="kw">LIMIT</span> <span class="num">20</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using OFFSET with very large values (page 5000) — the database still scans and discards all prior rows. Keyset pagination is far more efficient for deep pages.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION: TIPS & TRAPS ======================== -->
+<div class="section" id="sec-tips">
+  <div class="section-header">
+    <div class="section-icon">⚡</div>
+    <div class="section-title">Tips, Traps &amp; Best Practices</div>
+    <div class="section-count">Q91–Q100</div>
+  </div>
+
+  <div class="q-card" data-q="91">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q91</span>
+      <span class="q-text">What are the top performance tips for SQL beginners?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">
+          1. Always use <code>ORDER BY</code> if order matters.<br>
+          2. Index columns used in WHERE, JOIN, and ORDER BY.<br>
+          3. Avoid <code>SELECT *</code> in production.<br>
+          4. Use LIMIT on exploratory queries.<br>
+          5. Avoid functions on indexed columns in WHERE.<br>
+          6. Use EXPLAIN to understand slow queries.<br>
+          7. Prefer JOINs over correlated subqueries.
+        </p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Optimizing prematurely. Write correct SQL first, then profile and optimize where needed — don't guess at performance problems.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="92">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q92</span>
+      <span class="q-text">How do you handle time zones in SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">Store all timestamps in UTC. Convert to local time only for display. Use <code>TIMESTAMP WITH TIME ZONE</code> (PostgreSQL) or <code>DATETIME</code> with explicit UTC storage.</p>
+        <pre><span class="cm">-- Store in UTC, display in local time</span>
+<span class="kw">SELECT</span> created_at <span class="kw">AT TIME ZONE</span> <span class="str">'America/New_York'</span>
+<span class="kw">FROM</span> <span class="tbl">events</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Storing local time without timezone info — when servers or users are in different zones, all timestamps become ambiguous or wrong.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="93">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q93</span>
+      <span class="q-text">How do you format and style SQL for readability?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Good style:</span>
+<span class="kw">SELECT</span>
+    <span class="tbl">c</span>.name,
+    <span class="tbl">c</span>.email,
+    <span class="fn">COUNT</span>(<span class="tbl">o</span>.id)  <span class="kw">AS</span> order_count,
+    <span class="fn">SUM</span>(<span class="tbl">o</span>.total) <span class="kw">AS</span> total_spent
+<span class="kw">FROM</span>
+    <span class="tbl">customers</span> <span class="tbl">c</span>
+    <span class="kw">LEFT JOIN</span> <span class="tbl">orders</span> <span class="tbl">o</span> <span class="kw">ON</span> <span class="tbl">c</span>.id = <span class="tbl">o</span>.customer_id
+<span class="kw">WHERE</span>
+    <span class="tbl">c</span>.status = <span class="str">'active'</span>
+<span class="kw">GROUP BY</span>
+    <span class="tbl">c</span>.id, <span class="tbl">c</span>.name, <span class="tbl">c</span>.email
+<span class="kw">ORDER BY</span>
+    total_spent <span class="kw">DESC</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Writing all SQL on one line with no formatting — fine for one-liners, but makes complex queries nearly impossible to read or debug.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="94">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q94</span>
+      <span class="q-text">What is the difference between WHERE and HAVING?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain"><code>WHERE</code> filters individual rows <em>before</em> grouping. <code>HAVING</code> filters groups <em>after</em> GROUP BY. You cannot use aggregate functions in WHERE.</p>
+        <pre><span class="kw">SELECT</span> department, <span class="fn">COUNT</span>(*)
+<span class="kw">FROM</span>   <span class="tbl">employees</span>
+<span class="kw">WHERE</span>  hire_date &gt; <span class="str">'2020-01-01'</span>  <span class="cm">-- filter rows first</span>
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; <span class="num">5</span>;             <span class="cm">-- then filter groups</span></pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using HAVING to filter on a non-aggregate column when WHERE would be more efficient. Always filter rows in WHERE before grouping when possible.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="95">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q95</span>
+      <span class="q-text">How do you pivot data (rows to columns)?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Conditional aggregation (most portable)</span>
+<span class="kw">SELECT</span>
+  month,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> region = <span class="str">'North'</span> <span class="kw">THEN</span> sales <span class="kw">END</span>) <span class="kw">AS</span> north,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> region = <span class="str">'South'</span> <span class="kw">THEN</span> sales <span class="kw">END</span>) <span class="kw">AS</span> south
+<span class="kw">FROM</span>   <span class="tbl">sales_data</span>
+<span class="kw">GROUP BY</span> month;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using proprietary PIVOT syntax (SQL Server / Oracle) in a codebase that needs to run on PostgreSQL. Conditional aggregation works everywhere.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="96">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q96</span>
+      <span class="q-text">How do you calculate a running total?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>
+  order_date,
+  amount,
+  <span class="fn">SUM</span>(amount) <span class="kw">OVER</span> (
+    <span class="kw">ORDER BY</span> order_date
+    <span class="kw">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>
+  ) <span class="kw">AS</span> running_total
+<span class="kw">FROM</span> <span class="tbl">orders</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Trying to compute a running total with a self-join or correlated subquery — both are slow and complex. The window function approach is the right tool.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="97">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q97</span>
+      <span class="q-text">How do you find duplicate rows?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="kw">SELECT</span>   email, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> occurrences
+<span class="kw">FROM</span>     <span class="tbl">users</span>
+<span class="kw">GROUP BY</span> email
+<span class="kw">HAVING</span>   <span class="fn">COUNT</span>(*) &gt; <span class="num">1</span>;</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Trying to find duplicates with <code>SELECT DISTINCT</code> — DISTINCT removes duplicates from output but doesn't help you identify which rows are duplicated.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="98">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q98</span>
+      <span class="q-text">How do you delete duplicate rows keeping one copy?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <pre><span class="cm">-- Keep the row with the lowest id for each email</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">users</span>
+<span class="kw">WHERE</span> id <span class="kw">NOT IN</span> (
+  <span class="kw">SELECT</span> <span class="fn">MIN</span>(id)
+  <span class="kw">FROM</span>   <span class="tbl">users</span>
+  <span class="kw">GROUP BY</span> email
+);</pre>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Running the DELETE without first running the SELECT version to verify which rows will be deleted. Always preview destructive operations first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="99">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q99</span>
+      <span class="q-text">What is the difference between VARCHAR and TEXT?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">In PostgreSQL, TEXT and VARCHAR are functionally identical — TEXT has no practical limit. In MySQL, TEXT is stored differently (out-of-row for large values) and has implications for indexing. Use VARCHAR when you want to enforce a max length; TEXT for arbitrary-length content.</p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Using VARCHAR(255) everywhere as a habit when the limit isn't meaningful, or using TEXT for short codes where a length constraint would catch data quality issues.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" data-q="100">
+    <div class="q-header" onclick="toggle(this)">
+      <span class="q-num">Q100</span>
+      <span class="q-text">What are the most important habits for writing good SQL?</span>
+      <span class="q-toggle">+</span>
+    </div>
+    <div class="q-body">
+      <div class="answer-block">
+        <div class="block-label">✓ Answer</div>
+        <p class="explain">
+          ✅ Always test UPDATE/DELETE with SELECT first<br>
+          ✅ Use transactions for multi-step changes<br>
+          ✅ Use parameterized queries — never string-build SQL<br>
+          ✅ Name things clearly (tables, columns, aliases, indexes)<br>
+          ✅ Format your SQL for humans to read<br>
+          ✅ Add comments to explain <em>why</em>, not <em>what</em><br>
+          ✅ EXPLAIN slow queries before guessing at fixes<br>
+          ✅ Back up data before a large destructive operation<br>
+          ✅ Keep business logic in one layer — don't split it between app and DB arbitrarily
+        </p>
+      </div>
+      <div class="mistake-block">
+        <div class="block-label">⚠ Common Mistake</div>
+        <p>Learning SQL only for one database system and then being confused by syntax differences. Core SQL is portable, but functions, types, and features vary — always check the docs for your specific database.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  // Track opened questions
+  const opened = new Set();
+  const total = 100;
+
+  function toggle(header) {
+    const card = header.closest('.q-card');
+    const wasOpen = card.classList.contains('open');
+    card.classList.toggle('open', !wasOpen);
+    if (!wasOpen) {
+      const qNum = card.dataset.q;
+      if (qNum) opened.add(qNum);
+      updateProgress();
+    }
+  }
+
+  function updateProgress() {
+    const pct = Math.round((opened.size / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = opened.size + ' / ' + total;
+  }
+
+  // Tab navigation
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Search
+  function searchQuestions(query) {
+    const q = query.toLowerCase().trim();
+    if (!q) {
+      // Restore normal view — show all cards in current section
+      document.querySelectorAll('.q-card').forEach(c => c.style.display = '');
+      return;
+    }
+    // Show all sections when searching
+    document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+    document.querySelectorAll('.q-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
